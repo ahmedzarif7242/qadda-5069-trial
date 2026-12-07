@@ -30,7 +30,7 @@ function fix(){
   var a=document.images;
   for(var i=0;i<a.length;i++){
     var im=a[i], s=im.src||'', alt=(im.alt||'').toLowerCase();
-    if(alt==='wsm'&&s.indexOf(MK)<0){im.src=MK;continue;}
+    if((alt==='wsm'||alt==='\u0648\u0633\u0645')&&s.indexOf(MK)<0){im.src=MK;continue;}
     if(alt.indexOf('open food')===0&&s.indexOf(OF)<0){im.src=OF;continue;}
     if(s.indexOf('/images/product-placeholder.png')>=0&&im.naturalWidth===0){im.src=PH;}
   }
