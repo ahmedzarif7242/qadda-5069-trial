@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وسم · قائمة كورتو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F6F1E7; --cream2:#EFE8DA; --ink:#182A22; --green:#1E4D3A; --green2:#2C6B50;
+  --amber:#C2873C; --amber2:#E4B36A; --line:rgba(24,42,34,.10); --muted:#6C7A70;
+  --r:18px; --shadow:0 18px 40px -24px rgba(24,42,34,.45);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--cream); color:var(--ink);
+  font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased; line-height:1.5;
+  padding-bottom:110px;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.trial{
+  background:var(--ink); color:#F1E9DA; font-size:12px; text-align:center;
+  padding:7px 14px; letter-spacing:.2px;
+}
+.trial b{color:var(--amber2);font-weight:600}
+header{
+  position:sticky; top:0; z-index:40; background:rgba(246,241,231,.86);
+  backdrop-filter:saturate(140%) blur(14px); border-bottom:1px solid var(--line);
+}
+.bar{display:flex;align-items:center;gap:16px;height:66px}
+.mark{display:flex;align-items:baseline;gap:8px;font-weight:700;font-size:23px;color:var(--green);letter-spacing:-.3px}
+.mark i{width:6px;height:6px;border-radius:50%;background:var(--amber);display:block;transform:translateY(-2px)}
+.branch{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-inline-start:auto}
+.branch b{color:var(--ink);font-weight:600}
+.branch span{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber)}
+.cartbtn{
+  display:flex;align-items:center;gap:9px;background:var(--green);color:#F6F1E7;border:0;
+  border-radius:999px;padding:10px 16px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;
+  box-shadow:var(--shadow); transition:transform .18s ease, background .18s;
+}
+.cartbtn:hover{transform:translateY(-1px);background:var(--green2)}
+.cartbtn em{font-style:normal;background:var(--amber2);color:#2A1D0C;border-radius:999px;min-width:22px;height:22px;
+  display:grid;place-items:center;font-size:12px;font-weight:700;padding:0 5px}
+.hero{padding:42px 0 24px;position:relative;overflow:hidden}
+.hero .eyebrow{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--amber);margin-bottom:18px}
+.hero h1{font-size:clamp(32px,4.6vw,58px);line-height:1.06;margin:0;font-weight:700;letter-spacing:-1.4px;color:var(--green)}
+.hero h1 small{display:block;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(15px,2vw,21px);
+  letter-spacing:.06em;color:var(--muted);margin-top:14px;direction:ltr;text-align:right}
+.rule{height:2px;width:92px;background:var(--amber);margin:18px 0 0;border-radius:2px}
+.hero p{max-width:46ch;color:#41544A;margin:14px 0 0;font-size:15px;line-height:1.85}
+.marquee{margin-top:24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;overflow:hidden}
+.marquee div{display:flex;gap:34px;white-space:nowrap;font-family:Georgia,serif;font-size:13px;letter-spacing:.22em;
+  text-transform:uppercase;color:#9AA69C;animation:slide 38s linear infinite}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(50%)}}
+.chips{position:sticky;top:66px;z-index:35;background:linear-gradient(var(--cream) 70%,rgba(246,241,231,0));padding:14px 0 12px}
+.chips .row{display:flex;gap:9px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips .row::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;border:1px solid var(--line);background:#fff;color:#3B4C43;border-radius:999px;
+  padding:9px 16px;font-family:inherit;font-size:13.5px;font-weight:500;cursor:pointer;transition:.2s;
+  display:flex;align-items:center;gap:7px;
+}
+.chip small{font-size:10.5px;color:var(--muted);letter-spacing:.06em}
+.chip:hover{border-color:#C9C0AC}
+.chip.on{background:var(--green);border-color:var(--green);color:#F6F1E7}
+.chip.on small{color:rgba(246,241,231,.65)}
+section{padding:24px 0 6px;scroll-margin-top:132px}
+.sechead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:14px}
+.sechead h2{margin:0;font-size:26px;letter-spacing:-.5px;font-weight:700;color:var(--green)}
+.sechead .en{font-family:Georgia,serif;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--amber);display:block;margin-top:6px}
+.sechead .n{font-size:12px;color:var(--muted);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:16px}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .25s ease, box-shadow .25s ease, border-color .25s;
+}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#DED5C2}
+.tile{
+  position:relative;aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden;
+  background:linear-gradient(140deg,var(--t1),var(--t2));
+}
+.tile::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(120px 80px at 78% 18%,rgba(255,255,255,.35),transparent 70%),
+  repeating-linear-gradient(115deg,rgba(255,255,255,.07) 0 2px,transparent 2px 9px);}
+.tile b{position:relative;z-index:1;font-family:Georgia,serif;font-size:52px;color:rgba(255,255,255,.9);font-weight:400;letter-spacing:-2px}
+.tile i{position:absolute;z-index:2;bottom:9px;inset-inline-start:11px;font-style:normal;font-size:10px;letter-spacing:.16em;
+  color:rgba(255,255,255,.72);text-transform:uppercase}
+.body{padding:13px 15px 15px;display:flex;flex-direction:column;gap:2px;flex:1}
+.name{font-size:16px;font-weight:600;letter-spacing:-.2px}
+.en-name{font-family:Georgia,serif;font-size:11.5px;letter-spacing:.08em;color:var(--muted);direction:ltr;text-align:right}
+.foot{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price{font-size:19px;font-weight:700;color:var(--amber);letter-spacing:-.3px}
+.price span{font-size:11px;font-weight:500;color:var(--muted);margin-inline-start:3px;letter-spacing:0}
+.add{
+  width:36px;height:36px;border-radius:50%;border:1px solid var(--green);background:#fff;color:var(--green);
+  font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:.18s;font-family:inherit;
+}
+.add:hover{background:var(--green);color:#F6F1E7}
+.stepper{display:flex;align-items:center;gap:2px;background:var(--green);border-radius:999px;padding:3px;color:#F6F1E7}
+.stepper button{width:28px;height:28px;border-radius:50%;border:0;background:transparent;color:#F6F1E7;font-size:17px;cursor:pointer;font-family:inherit;line-height:1}
+.stepper button:hover{background:rgba(255,255,255,.14)}
+.stepper b{min-width:22px;text-align:center;font-size:13.5px;font-weight:600}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.cartbar{
+  position:fixed;inset-inline:0;bottom:0;z-index:45;padding:0 0 14px;pointer-events:none;
+  background:linear-gradient(transparent,var(--cream) 42%);
+}
+.cartbar .inner{pointer-events:auto;max-width:1180px;margin:0 auto;padding:0 20px}
+.cartbar button{
+  width:100%;display:flex;align-items:center;gap:14px;background:var(--green);color:#F6F1E7;border:0;
+  border-radius:16px;padding:15px 20px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;
+  box-shadow:0 20px 40px -20px rgba(24,42,34,.6);transform:translateY(140%);transition:transform .38s cubic-bezier(.2,.8,.2,1);
+}
+.cartbar.show button{transform:none}
+.cartbar .t{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
+.cartbar .t em{font-style:normal;background:var(--amber2);color:#2A1D0C;border-radius:999px;padding:2px 9px;font-size:12.5px}
+.sheet{
+  position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;
+  background:rgba(20,32,26,.42);backdrop-filter:blur(3px);
+}
+.sheet.open{display:flex}
+.panel{
+  background:var(--cream);width:min(560px,100%);max-height:88vh;border-radius:24px 24px 0 0;
+  display:flex;flex-direction:column;animation:up .34s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.panel .ph{display:flex;align-items:center;justify-content:space-between;padding:20px 22px 14px;border-bottom:1px solid var(--line)}
+.panel h3{margin:0;font-size:19px;color:var(--green)}
+.panel .x{border:0;background:transparent;font-size:22px;cursor:pointer;color:var(--muted);line-height:1}
+.lines{overflow:auto;padding:8px 22px;flex:1}
+.line{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.line .n{flex:1;min-width:0}
+.line .n b{display:block;font-size:15px;font-weight:600}
+.line .n small{color:var(--muted);font-size:11.5px}
+.line .p{font-weight:600;color:var(--amber);min-width:54px;text-align:left}
+.totals{padding:16px 22px 8px;border-top:1px solid var(--line)}
+.tot{display:flex;justify-content:space-between;font-size:14px;padding:4px 0;color:#3B4C43}
+.tot.big{font-size:17px;font-weight:700;color:var(--ink);padding-top:10px;border-top:1px dashed var(--line);margin-top:6px}
+.tot.sub{font-size:12px;color:var(--muted)}
+.note{
+  margin:12px 22px 0;background:#FBF3E4;border:1px solid #EBD9B8;border-radius:12px;padding:11px 13px;
+  font-size:12.5px;line-height:1.7;color:#6A4E1F;
+}
+.submit{
+  margin:14px 22px 22px;border:0;border-radius:14px;padding:15px;font-family:inherit;font-size:15px;font-weight:600;
+  background:#DCD5C6;color:#7A7566;cursor:not-allowed;
+}
+.empty{text-align:center;color:var(--muted);padding:44px 0;font-size:14px}
+@media(max-width:640px){
+  .hero{padding:40px 0 22px}
+  .branch{display:none}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+  .tile b{font-size:40px}
+  .sechead h2{font-size:21px}
+}
+</style>
+</head>
+<body>
+<div class="trial">نسخة تجريبية للتصميم — <b>الطلبات مش بتتبعت ولا بيتم أى دفع</b></div>
+
+<header>
+  <div class="wrap bar">
+    <div class="mark">وسم<i></i></div>
+    <div class="branch"><span>Branch</span><b>كورتو · CORTO</b></div>
+    <button class="cartbtn" onclick="openCart()">عرض الطلب <em id="hcount">0</em></button>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <div class="eyebrow">قائمة كورتو · Corto Menu</div>
+  <h1>قهوة، حلويات<br>وشيشة على مزاجك<small>Corto — all day, every day</small></h1>
+  <div class="rule"></div>
+  <p>كل الأصناف بأسعارها الحقيقية من قائمة الفرع. ضيف اللي تحبه في السلة، والسعر النهائي شامل الضريبة.</p>
+  <div class="marquee"><div id="mq"></div></div>
+</div>
+
+<div class="chips wrap"><div class="row" id="chips"></div></div>
+<div class="wrap" id="menu"></div>
+
+<div class="cartbar" id="cartbar"><div class="inner">
+  <button onclick="openCart()">عرض الطلب <span class="t"><span id="ctotal">0</span><em id="ccount">0</em></span></button>
+</div></div>
+
+<div class="sheet" id="sheet" onclick="if(event.target===this)closeCart()">
+  <div class="panel">
+    <div class="ph"><h3>طلبك</h3><button class="x" onclick="closeCart()">×</button></div>
+    <div class="lines" id="lines"></div>
+    <div class="totals">
+      <div class="tot"><span>المجموع (شامل الضريبة)</span><b id="tsum">0</b></div>
+      <div class="tot sub"><span>منها ضريبة القيمة المضافة ١٥٪</span><span id="tvat">0</span></div>
+      <div class="tot big"><span>الإجمالي</span><span id="tbig">0</span></div>
+    </div>
+    <div class="note">هذه نسخة تصميم فقط — زر الإرسال معطّل، ومفيش أى طلب بيوصل للمطعم ولا أى عملية دفع بتتم.</div>
+    <button class="submit" disabled>إرسال الطلب (معطّل في النسخة التجريبية)</button>
+  </div>
+</div>
+
+<script>
+const CAT_AR={"French Toast":"توست فرنسي","Crunchy Crepe":"كريب كرانشي","Hot Coffee":"قهوة ساخنة","Cold Beverages":"مشروبات باردة","Shisha":"شيشة","open food":"أوبن فود"};
+const HUES=[["#1E4D3A","#3C7A5C"],["#7A4E23","#C2873C"],["#2B3D52","#5B7690"],["#5A2E3A","#9C5B6B"],["#3A3F2C","#6E7A52"],["#4A3A6B","#7E6AA0"]];
+const cart=JSON.parse(localStorage.getItem('wsm-design-cart')||'{}');
+let data=null;
+
+function money(n){return Number(n||0).toLocaleString('ar-EG')}
+function save(){localStorage.setItem('wsm-design-cart',JSON.stringify(cart));paint()}
+
+function tile(cat,i,item){
+  const h=HUES[i%HUES.length];
+  const ch=(item.ar||item.en||'·').trim().charAt(0);
+  return `<div class="tile" style="--t1:${h[0]};--t2:${h[1]}"><b>${ch}</b><i>${(item.en||'').slice(0,22)}</i></div>`;
+}
+function priceBlock(item){
+  const q=cart[item.id]?.q||0;
+  const add=q?`<div class="stepper"><button onclick="bump('${item.id}',-1)">−</button><b>${q}</b><button onclick="bump('${item.id}',1)">+</button></div>`
+             :`<button class="add" onclick="bump('${item.id}',1)" aria-label="أضف">+</button>`;
+  return `<div class="foot"><div class="price">${money(item.price)}</div>${add}</div>`;
+}
+
+function render(){
+  const chips=document.getElementById('chips');
+  chips.innerHTML=data.categories.map((c,i)=>`<button class="chip${i===0?' on':''}" data-c="${c.id}" onclick="go('${c.id}')">${CAT_AR[c.name]||c.name}<small>${c.items.length}</small></button>`).join('');
+  const mq=document.getElementById('mq');
+  const names=data.categories.map(c=>CAT_AR[c.name]||c.name);
+  mq.innerHTML=(names.concat(names)).map(n=>`<span>${n}</span>`).join('');
+
+  const menu=document.getElementById('menu');
+  menu.innerHTML=data.categories.map((c,ci)=>{
+    const cards=c.items.map((it,ii)=>`
+      <article class="card reveal" data-i="${it.id}" style="transition-delay:${Math.min(ii*40,240)}ms">
+        ${tile(c,ci,it)}
+        <div class="body">
+          <div class="name">${it.ar||it.en||''}</div>
+          <div class="en-name">${it.en||''}</div>
+          ${priceBlock(it)}
+        </div>
+      </article>`).join('');
+    return `<section id="cat-${c.id}">
+      <div class="sechead"><div><h2>${CAT_AR[c.name]||c.name}</h2><span class="en">${c.name}</span></div><div class="n">${c.items.length} صنف</div></div>
+      <div class="grid">${cards}</div></section>`;
+  }).join('');
+  observe();paint();
+}
+
+function observe(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'-40px 0px -10% 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}
+
+function findItem(id){
+  for(const c of data.categories) for(const it of c.items) if(it.id===id) return it;
+  return null;
+}
+function bump(id,d){
+  const it=findItem(id); if(!it) return;
+  const cur=cart[id]||{q:0,ar:it.ar,en:it.en,price:it.price};
+  cur.q+=d;
+  if(cur.q<=0) delete cart[id]; else cart[id]=cur;
+  save();
+  const q=cart[id]?.q||0;
+  rerenderCards();
+}
+function rerenderCards(){
+  // cheap: re-render only the price blocks
+  data.categories.forEach(c=>c.items.forEach(it=>{
+    const card=document.querySelector(`.card[data-i="${it.id}"]`);
+    if(card){const f=card.querySelector('.foot'); if(f) f.outerHTML=priceBlock(it);}
+  }));
+}
+function go(id){
+  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.c===id));
+  document.getElementById('cat-'+id)?.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function paint(){
+  const items=Object.entries(cart);
+  const count=items.reduce((a,[,v])=>a+v.q,0);
+  const sum=items.reduce((a,[,v])=>a+v.q*v.price,0);
+  document.getElementById('hcount').textContent=count;
+  document.getElementById('ccount').textContent=count;
+  document.getElementById('ctotal').textContent=money(sum);
+  document.getElementById('cartbar').classList.toggle('show',count>0);
+  document.getElementById('tsum').textContent=money(sum);
+  document.getElementById('tbig').textContent=money(sum);
+  document.getElementById('tvat').textContent=money(Math.round(sum*15/115));
+  const lines=document.getElementById('lines');
+  lines.innerHTML=items.length?items.map(([id,v])=>`
+    <div class="line"><div class="n"><b>${v.ar||v.en}</b><small>${v.en||''}</small></div>
+    <div class="stepper"><button onclick="bump('${id}',-1)">−</button><b>${v.q}</b><button onclick="bump('${id}',1)">+</button></div>
+    <div class="p">${money(v.q*v.price)}</div></div>`).join(''):'<div class="empty">السلة فاضية — ضيف حاجة من القائمة</div>';
+}
+function openCart(){document.getElementById('sheet').classList.add('open')}
+function closeCart(){document.getElementById('sheet').classList.remove('open')}
+
+fetch('menu.json').then(r=>r.json()).then(d=>{data=d;
+  data.categories.forEach(c=>c.items.forEach(it=>{it.id=it.id}));
+  render();
+}).catch(e=>{document.getElementById('menu').innerHTML='<p class="empty">تعذّر تحميل القائمة</p>'});
+</script>
+</body>
+</html>
