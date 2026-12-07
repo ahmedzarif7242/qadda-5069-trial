@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وسم · إتمام الطلب</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F6F1E7;--ink:#182A22;--green:#1E4D3A;--amber:#C2873C;--amber2:#E4B36A;--line:rgba(24,42,34,.10);--muted:#6C7A70;--shadow:0 18px 40px -24px rgba(24,42,34,.45)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;padding-bottom:130px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.trial{background:var(--ink);color:#F1E9DA;font-size:12px;text-align:center;padding:7px 14px}
+.trial b{color:var(--amber2);font-weight:600}
+header{position:sticky;top:0;z-index:30;background:rgba(246,241,231,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;height:62px}
+.mark{font-weight:700;font-size:22px;color:var(--green)}
+.back{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;font-size:18px;color:var(--green);text-decoration:none}
+h1{font-size:26px;margin:22px 0 16px;color:var(--green);letter-spacing:-.5px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 12px;font-size:15px;color:var(--green);display:flex;align-items:center;gap:8px}
+.card h2 i{width:6px;height:6px;border-radius:50%;background:var(--amber);display:block}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+label.f{flex:1;min-width:150px;display:block}
+label.f span{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+input{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font-family:inherit;font-size:14px;background:#FDFBF6;color:var(--ink)}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tab{flex:1;border:1px solid var(--line);background:#fff;border-radius:14px;padding:13px;font-family:inherit;font-size:13.5px;cursor:pointer;color:#3B4C43}
+.tab.on{background:var(--green);color:#F6F1E7;border-color:var(--green)}
+.hint{font-size:12px;color:var(--muted);line-height:1.8;margin:10px 0 0}
+.btn{width:100%;border:0;border-radius:14px;padding:14px;background:var(--green);color:#F6F1E7;font-family:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--green);border:1px solid var(--line)}
+.who{display:flex;align-items:center;gap:10px;font-size:14px}
+.who b{color:var(--green)}
+.who button{margin-inline-start:auto;border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:12.5px;cursor:pointer;text-decoration:underline}
+.sum .li{display:flex;justify-content:space-between;font-size:13.5px;color:#3B4C43;padding:5px 0}
+.sum .big{display:flex;justify-content:space-between;font-size:17px;font-weight:700;border-top:1px dashed var(--line);margin-top:10px;padding-top:12px}
+.note{background:#FBF3E4;border:1px solid #EBD9B8;border-radius:14px;padding:12px 14px;font-size:12.5px;line-height:1.8;color:#6A4E1F}
+.bar-fixed{position:fixed;inset-inline:0;bottom:0;padding:0 0 14px;background:linear-gradient(transparent,var(--cream) 45%)}
+.bar-fixed .in{max-width:760px;margin:0 auto;padding:0 20px}
+.go{width:100%;border:0;border-radius:16px;padding:16px 20px;background:#DCD5C6;color:#7A7566;font-family:inherit;font-size:15px;font-weight:600;cursor:not-allowed}
+.pay{display:flex;align-items:center;gap:10px;border:1px dashed var(--line);border-radius:14px;padding:12px 14px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="trial">نسخة تجريبية للتصميم — <b>الطلبات مش بتتبعت ولا بيتم أى دفع</b></div>
+<header><div class="wrap bar"><a class="back" href="cart.html">→</a><div class="mark">وسم</div></div></header>
+<div class="wrap">
+  <h1>إتمام الطلب</h1>
+
+  <div class="card" id="acct"></div>
+
+  <div class="card">
+    <h2><i></i>بيانات الطلب</h2>
+    <div class="row">
+      <label class="f"><span>الاسم</span><input id="name" placeholder="اسمك"></label>
+      <label class="f"><span>الموبايل</span><input id="phone" inputmode="tel" placeholder="01xxxxxxxxx"></label>
+    </div>
+    <p class="hint">الطلب كزائر شغال من غير تسجيل دخول. الحساب اختياري، وبيتحفظ على الجهاز ده بس في النسخة التجريبية.</p>
+  </div>
+
+  <div class="card">
+    <h2><i></i>طريقة الاستلام</h2>
+    <div class="tabs"><button class="tab on">استلام من الفرع</button></div>
+    <p class="hint">فرع كورتو · CORTO</p>
+  </div>
+
+  <div class="card sum" id="sum"></div>
+
+  <div class="card">
+    <h2><i></i>الدفع</h2>
+    <div class="pay">الدفع مقفول في النسخة التجريبية — مفيش أى بوابة دفع هتتفتح ومفيش أى مبلغ هيتحصّل.</div>
+  </div>
+</div>
+<div class="bar-fixed"><div class="in"><button class="go" disabled>تأكيد الطلب (معطّل في النسخة التجريبية)</button></div></div>
+
+<script>
+const CART='wsm-design-cart', USER='wsm-design-user';
+let cart=JSON.parse(localStorage.getItem(CART)||'{}');
+let user=JSON.parse(localStorage.getItem(USER)||'null');
+const money=n=>Number(n||0).toLocaleString('ar-EG');
+function acct(){
+  const a=document.getElementById('acct');
+  if(user){
+    a.innerHTML=`<h2><i></i>الحساب</h2><div class="who"><b>${user.name||'حسابي'}</b><span style="color:var(--muted);font-size:12.5px">${user.phone||''}</span><button onclick="out()">خروج</button></div>`;
+  }else{
+    a.innerHTML=`<h2><i></i>مين اللي بيطلب؟</h2>
+      <div class="tabs">
+        <button class="tab on" id="tg" onclick="mode('guest')">زائر</button>
+        <button class="tab" id="ta" onclick="mode('acct')">حساب</button>
+      </div>
+      <div id="acctBody">
+        <p class="hint">كمّل كزائر على طول — مفيش تسجيل دخول مطلوب.</p>
+        <button class="btn ghost" onclick="mode('acct')">تسجيل الدخول أو إنشاء حساب</button>
+      </div>`;
+  }
+}
+function mode(m){
+  const tg=document.getElementById('tg'), ta=document.getElementById('ta'), b=document.getElementById('acctBody');
+  if(!tg||!ta) return;
+  tg.classList.toggle('on',m==='guest'); ta.classList.toggle('on',m==='acct');
+  if(m==='guest'){b.innerHTML='<p class="hint">كمّل كزائر على طول — مفيش تسجيل دخول مطلوب.</p><button class="btn ghost" onclick="mode(\'acct\')">تسجيل الدخول أو إنشاء حساب</button>';}
+  else{b.innerHTML=`<div class="row"><label class="f"><span>الاسم</span><input id="an" placeholder="اسمك"></label><label class="f"><span>الموبايل</span><input id="ap" inputmode="tel" placeholder="01xxxxxxxxx"></label></div>
+    <button class="btn" style="margin-top:12px" onclick="signin()">دخول / إنشاء حساب</button>
+    <p class="hint">تجريبي: بيتحفظ على الجهاز، ومفيش أى بيانات بتتبعت لأى سيرفر.</p>`;}
+}
+function signin(){
+  const n=(document.getElementById('an')||{}).value||'', p=(document.getElementById('ap')||{}).value||'';
+  user={name:n||'ضيف',phone:p}; localStorage.setItem(USER,JSON.stringify(user));
+  document.getElementById('name').value=user.name; document.getElementById('phone').value=user.phone;
+  acct();
+}
+function out(){user=null;localStorage.removeItem(USER);acct();}
+function sum(){
+  const items=Object.entries(cart);
+  const s=items.reduce((a,[,v])=>a+v.q*v.price,0);
+  const c=items.reduce((a,[,v])=>a+v.q,0);
+  document.getElementById('sum').innerHTML=`<h2><i></i>ملخص الطلب</h2>
+    ${items.map(([,v])=>`<div class="li"><span>${v.ar||v.en} × ${v.q}</span><span>${money(v.q*v.price)} ر.س</span></div>`).join('')||'<div class="li"><span>السلة فاضية</span><span></span></div>'}
+    <div class="li" style="color:var(--muted);font-size:12px"><span>منها ضريبة القيمة المضافة ١٥٪</span><span>${money(Math.round(s*15/115))} ر.س</span></div>
+    <div class="big"><span>الإجمالي</span><span>${money(s)} ر.س</span></div>
+    <div class="li" style="color:var(--muted);font-size:12px"><span>${c} صنف</span><span></span></div>`;
+}
+acct(); sum();
+if(user){document.getElementById('name').value=user.name||'';document.getElementById('phone').value=user.phone||'';}
+</script>
+</body></html>
