@@ -1,0 +1,1 @@
+import{Za as t}from"./chunk-WVZEN7ZP.js";function e(r,i,n){return r.startsWith("ar")?i||n||"":n||i||""}var s=class r{transform(i,n,p){return e(i,n,p)}static \u0275fac=function(n){return new(n||r)};static \u0275pipe=t({name:"langPick",type:r,pure:!0})};export{e as a,s as b};
