@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وسم · الطلب</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F6F1E7;--ink:#182A22;--green:#1E4D3A;--amber:#C2873C;--amber2:#E4B36A;--line:rgba(24,42,34,.10);--muted:#6C7A70;--shadow:0 18px 40px -24px rgba(24,42,34,.45)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;padding-bottom:130px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.trial{background:var(--ink);color:#F1E9DA;font-size:12px;text-align:center;padding:7px 14px}
+.trial b{color:var(--amber2);font-weight:600}
+header{position:sticky;top:0;z-index:30;background:rgba(246,241,231,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;height:62px}
+.mark{font-weight:700;font-size:22px;color:var(--green)}
+.back{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;font-size:18px;color:var(--green);text-decoration:none}
+h1{font-size:26px;margin:22px 0 4px;color:var(--green);letter-spacing:-.5px}
+.sub{font-size:13px;color:var(--muted);margin:0 0 16px}
+.lines{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.line{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.line:last-child{border-bottom:0}
+.th{width:56px;height:56px;border-radius:12px;background:#F3EDE0;overflow:hidden;flex:0 0 auto;position:relative;display:grid;place-items:center}
+.th img{width:100%;height:100%;object-fit:cover}
+.th b{position:absolute;font-family:Georgia,serif;font-size:22px;color:rgba(30,77,58,.25)}
+.n{flex:1;min-width:0}
+.n b{display:block;font-size:15px;font-weight:600}
+.n small{color:var(--muted);font-size:11.5px}
+.stp{display:flex;align-items:center;gap:2px;background:var(--green);border-radius:999px;padding:3px;color:#F6F1E7}
+.stp button{width:28px;height:28px;border-radius:50%;border:0;background:transparent;color:#F6F1E7;font-size:17px;cursor:pointer;font-family:inherit}
+.stp b{min-width:22px;text-align:center;font-size:13.5px}
+.p{min-width:62px;text-align:left;font-weight:600;color:var(--amber);font-size:14px}
+.rm{border:0;background:transparent;color:#B9B2A3;font-size:17px;cursor:pointer}
+.totals{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.tot{display:flex;justify-content:space-between;font-size:14px;padding:5px 0;color:#3B4C43}
+.tot.sub{font-size:12px;color:var(--muted)}
+.tot.big{font-size:18px;font-weight:700;color:var(--ink);border-top:1px dashed var(--line);margin-top:8px;padding-top:12px}
+.note{margin-top:16px;background:#FBF3E4;border:1px solid #EBD9B8;border-radius:14px;padding:12px 14px;font-size:12.5px;line-height:1.8;color:#6A4E1F}
+.bar-fixed{position:fixed;inset-inline:0;bottom:0;padding:0 0 14px;background:linear-gradient(transparent,var(--cream) 45%)}
+.bar-fixed .in{max-width:760px;margin:0 auto;padding:0 20px}
+.go{width:100%;border:0;border-radius:16px;padding:16px 20px;background:var(--green);color:#F6F1E7;font-family:inherit;font-size:15.5px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;box-shadow:0 20px 40px -20px rgba(24,42,34,.6)}
+.go:disabled{background:#DCD5C6;color:#7A7566;cursor:not-allowed;box-shadow:none}
+.empty{text-align:center;padding:60px 0;color:var(--muted);font-size:14px}
+.empty a{display:inline-block;margin-top:14px;background:var(--green);color:#F6F1E7;text-decoration:none;padding:11px 20px;border-radius:999px;font-size:13.5px}
+</style>
+</head>
+<body>
+<div class="trial">نسخة تجريبية للتصميم — <b>الطلبات مش بتتبعت ولا بيتم أى دفع</b></div>
+<header><div class="wrap bar"><a class="back" href="menu.html">→</a><div class="mark">وسم</div></div></header>
+<div class="wrap">
+  <h1>طلبك</h1>
+  <p class="sub">كورتو · CORTO — الأسعار شاملة الضريبة</p>
+  <div id="body"></div>
+</div>
+<div class="bar-fixed"><div class="in"><button class="go" id="go" onclick="location.href='checkout.html'"><span>كمّل الطلب</span><span id="tot">—</span></button></div></div>
+<script>
+const KEY='wsm-design-cart';
+let cart=JSON.parse(localStorage.getItem(KEY)||'{}');
+const money=n=>Number(n||0).toLocaleString('ar-EG');
+function photo(it){if(!it.img)return '';const d=String(it.img).replace(/\\/g,'/').replace(/^\/+/,'');return 'https://wsmpos.com:5197/sysimages/'+d+String(it.id).padStart(20,'0')+'.jpg';}
+function save(){localStorage.setItem(KEY,JSON.stringify(cart));render();}
+function step(id,d){const c=cart[id];if(!c)return;c.q+=d;if(c.q<=0)delete cart[id];save();}
+function rm(id){delete cart[id];save();}
+let MENU={};
+function enrich(){
+  for(const id of Object.keys(cart)){const m=MENU[id]; if(m){cart[id].img=m.img||cart[id].img; cart[id].ar=cart[id].ar||m.ar; cart[id].en=cart[id].en||m.en;}}
+}
+function render(){
+  enrich();
+  const items=Object.entries(cart);
+  const b=document.getElementById('body');
+  if(!items.length){b.innerHTML='<div class="empty">السلة فاضية<a href="menu.html">ارجع للقائمة</a></div>';document.getElementById('go').disabled=true;document.getElementById('tot').textContent='';return;}
+  const sum=items.reduce((a,[,v])=>a+v.q*v.price,0);
+  const vat=Math.round(sum*15/115);
+  b.innerHTML=`<div class="lines">${items.map(([id,v])=>`
+    <div class="line">
+      <div class="th">${v.img?`<img src="${photo({id,img:v.img})}" alt="" onerror="this.remove()">`:''}<b>${(v.ar||'').charAt(0)}</b></div>
+      <div class="n"><b>${v.ar||v.en}</b><small>${v.en||''}</small></div>
+      <div class="stp"><button onclick="step('${id}',-1)">−</button><b>${v.q}</b><button onclick="step('${id}',1)">+</button></div>
+      <div class="p">${money(v.q*v.price)}</div>
+      <button class="rm" onclick="rm('${id}')">×</button>
+    </div>`).join('')}</div>
+  <div class="totals">
+    <div class="tot"><span>المجموع (شامل الضريبة)</span><b>${money(sum)} ر.س</b></div>
+    <div class="tot sub"><span>منها ضريبة القيمة المضافة ١٥٪</span><span>${money(vat)} ر.س</span></div>
+    <div class="tot big"><span>الإجمالي</span><span>${money(sum)} ر.س</span></div>
+  </div>
+  <div class="note">هذه نسخة تصميم فقط: الطلب مش بيتبعت للمطعم، ومفيش أى عملية دفع بتتم.</div>`;
+  document.getElementById('go').disabled=false;
+  document.getElementById('tot').textContent=money(sum)+' ر.س';
+}
+fetch('menu.json').then(r=>r.json()).then(d=>{
+  d.categories.forEach(c=>c.items.forEach(it=>{MENU[it.id]={ar:it.ar,en:it.en,img:it.img,price:it.price};}));
+  render();
+}).catch(()=>render());
+</script>
+</body></html>
