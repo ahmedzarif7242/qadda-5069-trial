@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 752 530" fill="#1e4d3a" role="img" aria-label="وسم">
+  <!-- baseline bar -->
+  <rect x="165" y="163" width="305" height="29" rx="8"/>
+  <!-- far-left pen tail -->
+  <path d="M170 165 165 192 146 233 131 219 Z"/>
+  <!-- left mountain (letter body) -->
+  <path d="M172 166 258 106 306 166 Z"/>
+  <!-- comb teeth (three) -->
+  <path d="M315 166 333 110 351 166 Z"/>
+  <path d="M356 166 374 110 392 166 Z"/>
+  <path d="M397 166 415 110 433 166 Z"/>
+  <!-- right hook (letter waw) -->
+  <path d="M508 120 H600 a16 16 0 0 1 16 16 l-6 90 a15 15 0 0 1 -30 -2 l5 -74 H508 a15 15 0 0 1 0 -30 Z"/>
+  <!-- wheelbarrow tray -->
+  <path d="M157 272 H558 L468 387 H252 Z"/>
+  <!-- handle -->
+  <path d="M545 276 620 198 650 227 575 305 Z"/>
+  <!-- wheels -->
+  <circle cx="346" cy="430" r="30"/>
+  <circle cx="428" cy="430" r="30"/>
+</svg>

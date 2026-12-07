@@ -1,0 +1,1 @@
+import{Za as n}from"./chunk-WVZEN7ZP.js";var s=class i{transform(r,t){if(!r)return"";let e=r.split("-");return e.length<2?r:t==="en"?e[0].trim():e.slice(1).join("-").trim()}static \u0275fac=function(t){return new(t||i)};static \u0275pipe=n({name:"menuLabel",type:i,pure:!0})};export{s as a};
