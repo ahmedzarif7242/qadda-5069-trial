@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وسم · الصنف</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F6F1E7;--ink:#182A22;--green:#1E4D3A;--green2:#2C6B50;--amber:#C2873C;--amber2:#E4B36A;--line:rgba(24,42,34,.10);--muted:#6C7A70;--shadow:0 18px 40px -24px rgba(24,42,34,.45)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:120px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.trial{background:var(--ink);color:#F1E9DA;font-size:12px;text-align:center;padding:7px 14px}
+.trial b{color:var(--amber2);font-weight:600}
+header{position:sticky;top:0;z-index:30;background:rgba(246,241,231,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;height:62px}
+.mark{font-weight:700;font-size:22px;color:var(--green);letter-spacing:-.3px}
+.back{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;font-size:18px;color:var(--green);text-decoration:none}
+.cartpill{margin-inline-start:auto;background:var(--green);color:#F6F1E7;border:0;border-radius:999px;padding:9px 15px;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;display:flex;gap:8px;align-items:center}
+.cartpill em{font-style:normal;background:var(--amber2);color:#2A1D0C;border-radius:999px;min-width:20px;height:20px;display:grid;place-items:center;font-size:11.5px}
+.hero{margin-top:18px;border-radius:22px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.hero .ph{aspect-ratio:4/3;background:#F3EDE0;display:grid;place-items:center;position:relative}
+.hero .ph img{width:100%;height:100%;object-fit:cover}
+.hero .ph b{position:absolute;font-family:Georgia,serif;font-size:74px;color:rgba(30,77,58,.16)}
+.kicker{margin:22px 0 6px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--amber)}
+h1{font-size:30px;margin:0;letter-spacing:-.6px;color:var(--green)}
+.en{font-family:Georgia,serif;font-size:13px;letter-spacing:.1em;color:var(--muted);direction:ltr;text-align:right;margin-top:4px}
+.price{font-size:26px;font-weight:700;color:var(--amber);margin-top:14px}
+.price span{font-size:13px;font-weight:500;color:var(--muted);margin-inline-start:5px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-top:16px}
+.card h2{margin:0 0 10px;font-size:15px;color:var(--green);display:flex;align-items:center;gap:8px}
+.card h2 i{width:6px;height:6px;border-radius:50%;background:var(--amber);display:block}
+.card p{margin:0;font-size:13.5px;line-height:1.9;color:#41544A}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.tag{border:1px solid var(--line);background:#FBF7EE;border-radius:999px;padding:7px 13px;font-size:12.5px;color:#3B4C43}
+.tag.warn{border-color:#EBD9B8;background:#FBF3E4;color:#6A4E1F}
+.empty{font-size:12.5px;color:var(--muted);line-height:1.8}
+.qty{display:flex;align-items:center;gap:14px;margin-top:6px}
+.stp{display:flex;align-items:center;gap:2px;background:var(--green);border-radius:999px;padding:4px;color:#F6F1E7}
+.stp button{width:34px;height:34px;border-radius:50%;border:0;background:transparent;color:#F6F1E7;font-size:19px;cursor:pointer;font-family:inherit}
+.stp button:hover{background:rgba(255,255,255,.14)}
+.stp b{min-width:28px;text-align:center;font-size:15px}
+textarea{width:100%;border:1px solid var(--line);border-radius:14px;padding:12px;font-family:inherit;font-size:13.5px;background:#FDFBF6;color:var(--ink);resize:vertical;min-height:64px}
+.bar-fixed{position:fixed;inset-inline:0;bottom:0;z-index:40;padding:0 0 14px;background:linear-gradient(transparent,var(--cream) 45%)}
+.bar-fixed .in{max-width:760px;margin:0 auto;padding:0 20px}
+.addbtn{width:100%;border:0;border-radius:16px;padding:16px 20px;background:var(--green);color:#F6F1E7;font-family:inherit;font-size:15.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:space-between;box-shadow:0 20px 40px -20px rgba(24,42,34,.6)}
+.addbtn small{font-weight:500;opacity:.8;font-size:13px}
+.toast{position:fixed;inset-inline:0;bottom:96px;display:flex;justify-content:center;pointer-events:none;opacity:0;transition:.3s}
+.toast.on{opacity:1}
+.toast span{background:var(--ink);color:#F6F1E7;border-radius:999px;padding:9px 18px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="trial">نسخة تجريبية للتصميم — <b>الطلبات مش بتتبعت ولا بيتم أى دفع</b></div>
+<header><div class="wrap bar">
+  <a class="back" href="menu.html" aria-label="رجوع">→</a>
+  <div class="mark">وسم</div>
+  <button class="cartpill" onclick="location.href='cart.html'">الطلب <em id="cnt">0</em></button>
+</div></header>
+
+<div class="wrap" id="main"><p class="empty">جاري التحميل…</p></div>
+
+<div class="bar-fixed"><div class="in">
+  <button class="addbtn" onclick="add()"><span>ضيف للطلب</span><small id="sum">—</small></button>
+</div></div>
+<div class="toast" id="toast"><span>اتضاف للطلب</span></div>
+
+<script>
+const cart=JSON.parse(localStorage.getItem('wsm-design-cart')||'{}');
+let item=null, q=1;
+const id=new URLSearchParams(location.search).get('id');
+const money=n=>Number(n||0).toLocaleString('ar-EG');
+function photo(it){
+  if(!it.img) return '';
+  const dir=String(it.img).replace(/\\/g,'/').replace(/^\/+/,'');
+  return 'https://wsmpos.com:5197/sysimages/'+dir+String(it.id).padStart(20,'0')+'.jpg';
+}
+function paint(){
+  const c=Object.values(cart).reduce((a,v)=>a+v.q,0);
+  document.getElementById('cnt').textContent=c;
+  if(item) document.getElementById('sum').textContent=money(item.price*q)+' ر.س · '+q+' ×';
+}
+function render(){
+  const m=document.getElementById('main');
+  if(!item){m.innerHTML='<p class="empty">الصنف مش موجود.</p>';return;}
+  const src=photo(item);
+  m.innerHTML=`
+  <div class="hero"><div class="ph">${src?`<img src="${src}" alt="" onerror="this.remove()">`:''}<b>${(item.ar||'').charAt(0)}</b></div></div>
+  <div class="kicker">كورتو · CORTO</div>
+  <h1>${item.ar||''}</h1>
+  <div class="en">${item.en||''}</div>
+  <div class="price">${money(item.price)}<span>ر.س · شامل الضريبة</span></div>
+
+  <div class="card"><h2><i></i>الإضافات</h2>
+    <p class="empty">الصنف ده مش ليه إضافات مسجّلة في داتا الفرع. لما تضيف إضافات في نظامك، هتظهر هنا تلقائياً كأزرار (حجم، لبن، سكر، إكسترا).</p>
+  </div>
+
+  <div class="card"><h2><i></i>الحساسية والمكونات</h2>
+    <div class="chips">
+      <span class="tag warn">مفيش بيانات حساسية مسجّلة للصنف في نظام الفرع</span>
+    </div>
+    <p class="empty" style="margin-top:10px">الشاشة دي بتقرا من بيانات الصنف نفسها، ومش بنكتب مكونات أو حساسية من عندنا.</p>
+  </div>
+
+  <div class="card"><h2><i></i>الكمية</h2>
+    <div class="qty"><div class="stp"><button onclick="step(-1)">−</button><b id="q">1</b><button onclick="step(1)">+</button></div></div>
+  </div>
+
+  <div class="card"><h2><i></i>ملاحظات</h2>
+    <textarea id="note" placeholder="مثال: بدون سكر، سخن زيادة…"></textarea>
+  </div>`;
+  document.getElementById('q').textContent=q;
+  paint();
+}
+function step(d){q=Math.max(1,q+d);document.getElementById('q').textContent=q;paint();}
+function add(){
+  if(!item) return;
+  const cur=cart[item.id]||{q:0,ar:item.ar,en:item.en,price:item.price};
+  cur.q+=q; cart[item.id]=cur;
+  localStorage.setItem('wsm-design-cart',JSON.stringify(cart));
+  paint();
+  const t=document.getElementById('toast');t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1400);
+}
+fetch('menu.json').then(r=>r.json()).then(d=>{
+  const all=d.categories.flatMap(c=>c.items);
+  item=all.find(x=>x.id===id)||all[0];
+  render();
+}).catch(()=>{document.getElementById('main').innerHTML='<p class="empty">تعذّر تحميل الصنف</p>'});
+</script>
+</body></html>
